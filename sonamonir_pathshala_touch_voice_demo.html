@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সোনামণির পাঠশালা</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:linear-gradient(145deg,#fff2a8,#ffd6ec 42%,#c9f5ff);color:#26304a}
+header{padding:22px 16px 18px;text-align:center;background:linear-gradient(110deg,#ff4fa3,#ff9d35,#ffd93d,#39c6a5,#5796ff);color:white;border-radius:0 0 30px 30px;box-shadow:0 5px 15px #0002}
+h1{font-size:clamp(27px,7vw,40px);margin:4px 0;text-shadow:2px 3px #9b4385}header p{margin:5px;font-weight:700}
+.welcome{max-width:850px;margin:16px auto;padding:16px;border:3px solid white;border-radius:24px;background:#ffffffdf;box-shadow:0 5px 14px #7c5c9630;text-align:center}
+.teacher{font-size:46px}.welcome h2{margin:4px;color:#e43d91}.welcome p{font-size:18px;line-height:1.7;margin:8px}
+button{font:inherit;cursor:pointer;border:0}
+.listen{background:linear-gradient(135deg,#ff4c9b,#8d55ee);color:white;border-radius:24px;padding:11px 18px;font-weight:800;box-shadow:0 4px 0 #7139aa;margin:5px}
+main{max-width:1000px;margin:16px auto;padding:0 14px 28px}
+h2.section{color:#5a3db4;text-align:center;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{min-height:145px;border:3px solid #fff;border-radius:23px;padding:14px 8px;background:linear-gradient(145deg,#fff,#fff3b5);box-shadow:0 5px 0 #d7b8e9,0 8px 14px #49305a18;text-align:center;color:#30304b;font-weight:800;transition:.12s}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 #d7b8e9}.emoji{font-size:39px;display:block;margin-bottom:7px}.tile small{display:block;font-weight:500;color:#6a6380;margin-top:4px}
+.panel{display:none;margin:20px 0;padding:18px;background:#ffffffed;border:3px solid white;border-radius:24px;box-shadow:0 5px 15px #6d4a8722}
+.panel.show{display:block}.panel h2{color:#e13b91;margin-top:0}.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+.lesson{padding:12px;border-radius:16px;background:#e7f8ff;border:2px solid #b7e7fa;text-align:center;font-weight:700;color:#30446b}
+.lesson button{display:block;width:100%;padding:7px;margin-top:7px;border-radius:12px;background:#38b99b;color:white;font-weight:700}
+.note{font-size:13px;color:#665c75;text-align:center;margin:16px auto;max-width:760px}
+footer{text-align:center;padding:16px;color:#675c7b}
+</style></head>
+<body>
+<header><div style="font-size:34px">🌈 🧒🏻 👧🏻 🌈</div><h1>সোনামণির পাঠশালা</h1><p>শিখব, খেলব, বড় হব!</p></header>
+<section class="welcome">
+<div class="teacher">👩🏻‍🏫</div><h2>তোমাদের প্রিয় শিক্ষিকা</h2>
+<p id="welcomeText">আসসালামু আলাইকুম সোনামণি! 🌸 সোনামণির পাঠশালায় তোমাকে অনেক অনেক স্বাগতম। বলো তো সোনামণি, আজকে তুমি কী শিখতে চাও?</p>
+<button class="listen" onclick="speak(document.getElementById('welcomeText').innerText)">🔊 শিক্ষিকার কথা শুনি</button>
+</section>
+<main>
+<h2 class="section">✨ আজ কী শিখতে চাও, সোনামণি?</h2>
+<div class="grid" id="tiles"></div>
+<section class="panel" id="panel"><h2 id="panelTitle"></h2><p id="panelIntro"></p><div class="lesson-list" id="lessons"></div></section>
+<p class="note">🔊 প্রতিটি বিষয় ও পাঠে চাপ দিলে বাংলা উচ্চারণ শোনার চেষ্টা করবে। একই কণ্ঠে শোনানোর জন্য অ্যাপে একটি নির্দিষ্ট নারী শিক্ষিকার অডিও যুক্ত করতে হবে।</p>
+</main><footer>💖 সোনামণির পাঠশালা — আনন্দের সঙ্গে শেখা</footer>
+<script>
+const data=[
+["📖","বাংলা অক্ষর ও কার","স্বরবর্ণ, ব্যঞ্জনবর্ণ, আ-কার ই-কারসহ সব কারচিহ্ন শিখি।",["অ — অজগর","আ — আম","ই — ইঁদুর","ঈ — ঈগল","উ — উট","ঊ — ঊষা","এ — একতারা","ঐ — ঐক্য","ও — ওল","ঔ — ঔষধ","ক — কলা","খ — খরগোশ","গ — গরু","ঘ — ঘড়ি","আ-কার","ই-কার","ঈ-কার","উ-কার","ঊ-কার","ঋ-কার","এ-কার","ঐ-কার","ও-কার","ঔ-কার"]],
+["🔤","English A–Z","ইংরেজি অক্ষর, শব্দ ও সহজ বাক্য শিখি।",["A for Apple","B for Ball","C for Cat","D for Dog","E for Egg","F for Fish","G for Goat","H for Hat","I for Ice cream","J for Jug","K for Kite","L for Lion","M for Mango","N for Nest","O for Orange","P for Parrot","Q for Queen","R for Rabbit","S for Sun","T for Tiger","U for Umbrella","V for Van","W for Watch","X for Xylophone","Y for Yak","Z for Zebra"]],
+["🌙","আরবি শিক্ষা","আরবি হরফ ও সহজ উচ্চারণ শিখি।",["ا — আলিফ","ب — বা","ت — তা","ث — ছা","ج — জীম","ح — হা","خ — খা","د — দাল","ذ — যাল","ر — রা","ز — ঝা","س — সীন","ش — শীন","ص — সোয়াদ","ض — দ্বোয়াদ","ط — তোয়া","ظ — জোয়া","ع — আইন","غ — গইন","ف — ফা","ق — ক্বফ","ك — কাফ","ل — লাম","م — মীম","ن — নূন","ه — হা","و — ওয়াও","ي — ইয়া"]],
+["🕌","ইসলামিক শিক্ষা","ভালো মানুষ হওয়া, দোয়া, ইবাদত ও ইসলামের সুন্দর শিক্ষা শিখি।",["আল্লাহর পরিচয়","ইসলামের পাঁচটি স্তম্ভ","কালিমা","অজু শেখা","নামাজ শেখা","খাওয়ার আগে দোয়া","ঘুমানোর দোয়া","ঘর থেকে বের হওয়ার দোয়া","সত্য কথা বলা","বাবা-মাকে সম্মান","সালাম দেওয়া","পরিচ্ছন্নতা"]],
+["💚","প্রিয় নবীর জীবনী","হযরত মুহাম্মদ ﷺ-এর জীবন থেকে শিক্ষা নিই।",["নবীজির জন্ম ও শৈশব","নবীজির সততা","নবুয়ত লাভ","মক্কার জীবন","হিজরত","মদিনার জীবন","নবীজির দয়া ও ক্ষমা","নবীজির উত্তম চরিত্র"]],
+["⭐","সাহাবিদের জীবনী","সাহাবিদের জীবন ও ত্যাগের শিক্ষণীয় গল্প।",["আবু বকর (রা.)","উমর (রা.)","উসমান (রা.)","আলী (রা.)","বিলাল (রা.)","খাদিজা (রা.)","আয়েশা (রা.)","আবদুর রহমান ইবনে আউফ (রা.)"]],
+["📚","নবীদের গল্প","নবী-রাসুলদের শিক্ষণীয় কাহিনি শুনি।",["আদম (আ.)","নূহ (আ.)","ইব্রাহিম (আ.)","ইসমাইল (আ.)","ইউসুফ (আ.)","মূসা (আ.)","ইউনুস (আ.)","ঈসা (আ.)"]],
+["🎵","বাংলা ছড়া ও কবিতা","মজার ছড়া ও শিশুতোষ কবিতা শুনি।",["আয় আয় চাঁদ মামা","হাট্টিমাটিম টিম","আম পাতা জোড়া জোড়া","প্রজাপতি প্রজাপতি","খোকন খোকন ডাক পাড়ি"]],
+["🐰","বাংলা গল্প","মজার ও নীতিশিক্ষামূলক গল্প শুনি।",["সিংহ ও ইঁদুর","খরগোশ ও কচ্ছপ","সৎ কাঠুরে","লোভী কুকুর","বুদ্ধিমান কাক"]],
+["🔢","অংক ও সংখ্যা","গোনা, যোগ-বিয়োগ ও আকৃতি চিনি।",["১ থেকে ১০","১১ থেকে ২০","২১ থেকে ১০০","সহজ যোগ","সহজ বিয়োগ","বৃত্ত ও বর্গ","রং চিনি"]],
+["🎮","মজার খেলা","খেলতে খেলতে শেখার ছোট্ট চ্যালেঞ্জ।",["সঠিক অক্ষর খুঁজে নাও","ছবি দেখে শব্দ বলো","সংখ্যা গুনে বলো","রং চেনো","শব্দ মেলাও","ছোট্ট কুইজ"]]
+];
+const tiles=document.getElementById('tiles');
+data.forEach((d,i)=>{let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="emoji">${d[0]}</span>${d[1]}<small>চাপ দিয়ে শিখি 🔊</small>`;b.onclick=()=>openTopic(i);tiles.appendChild(b)});
+function openTopic(i){let d=data[i];document.getElementById('panel').classList.add('show');document.getElementById('panelTitle').innerText=d[0]+' '+d[1];document.getElementById('panelIntro').innerText=d[2];let l=document.getElementById('lessons');l.innerHTML='';d[3].forEach(x=>{let e=document.createElement('div');e.className='lesson';e.textContent=x;let b=document.createElement('button');b.textContent='🔊 শুনি';b.onclick=()=>speak(x);e.appendChild(b);l.appendChild(e)});speak('সোনামণি, এবার আমরা '+d[1]+' শিখব। '+d[2]);document.getElementById('panel').scrollIntoView({behavior:'smooth'})}
+function speak(t){if(!('speechSynthesis'in window)){alert('এই ফোনের ব্রাউজারে ভয়েস সুবিধা নেই।');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';u.rate=.82;u.pitch=1.08;let vs=speechSynthesis.getVoices();let bn=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('bn'));let female=bn.find(v=>/female|woman|zira|samantha|google বাংলা|bangla/i.test(v.name))||bn[0];if(female)u.voice=female;speechSynthesis.speak(u)}
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+</script></body></html>
