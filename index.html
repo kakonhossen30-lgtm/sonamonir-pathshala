@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff4f9a"><link rel="manifest" href="manifest.webmanifest">
+<title>সোনামণির পাঠশালা</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:linear-gradient(145deg,#ffdf5d,#ff8ac5 45%,#7be7ff);color:#44205c;min-height:100vh}.wrap{max-width:850px;margin:auto;padding:18px}.hero{background:linear-gradient(120deg,#ff4d8d,#8b55ff,#16bde0);color:white;text-align:center;border:4px solid white;border-radius:28px;padding:22px 14px;box-shadow:0 8px 0 #a13c99}.hero h1{font-size:clamp(28px,7vw,42px);margin:4px}.hero p{margin:8px 0}.mascot{font-size:56px}.welcome{background:#fff8c9;border:3px solid white;border-radius:20px;padding:14px;margin:18px 0;text-align:center;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{border:3px solid white;border-radius:23px;padding:18px 8px;text-align:center;font-size:20px;font-weight:800;box-shadow:0 6px 0 #9e63a7;min-height:116px;cursor:pointer;color:#44205c}.tile span{display:block;font-size:36px;margin-bottom:5px}.t1{background:#ffb3d1}.t2{background:#a8f2ff}.t3{background:#c5ff9e}.t4{background:#ffe78a}.t5{background:#d7baff}.t6{background:#ffbd8c}.panel{background:#fff;border:3px solid white;border-radius:22px;padding:18px;margin-top:18px;box-shadow:0 5px 0 #b76eb2}.panel h2{text-align:center;margin:0 0 12px}.lesson{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff1f8;border-radius:15px;padding:12px;margin:8px 0;font-size:22px}.speak{border:0;border-radius:50%;width:48px;height:48px;background:#7c4dff;color:white;font-size:24px;flex-shrink:0}.back{border:0;border-radius:15px;padding:11px 18px;background:#ff4f91;color:white;font-weight:bold;font-size:17px}.small{font-size:14px;text-align:center;color:#65456e}
+</style></head>
+<body><main class="wrap"><header class="hero"><div class="mascot">👧🏻 🌈 👦🏻</div><h1>সোনামণির পাঠশালা</h1><p>খেলতে খেলতে শিখি, আনন্দে বড় হই!</p></header>
+<div class="welcome" id="welcome">আসসালামু আলাইকুম সোনামণি! সোনামণির পাঠশালায় তোমাকে অনেক অনেক স্বাগতম।<br>বলো তো সোনামণি, আজকে তুমি কী শিখতে চাও?<br><button class="speak" onclick="say(welcomeText)" aria-label="স্বাগতম শুনুন">🔊</button></div>
+<section id="home" class="grid">
+<button class="tile t1" onclick="openLesson('বাংলা শেখা','অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ ক খ গ ঘ ঙ চ ছ জ ঝ ঞ')"><span>📚</span>বাংলা শেখা</button>
+<button class="tile t2" onclick="openLesson('English শেখা','A B C D E F G H I J K L M N O P Q R S T U V W X Y Z')"><span>🔤</span>English শেখা</button>
+<button class="tile t3" onclick="openLesson('আরবি হরফ','ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و ه لا ء ي')"><span>🕌</span>আরবি হরফ</button>
+<button class="tile t4" onclick="openLesson('ইসলামিক শিক্ষা','আল্লাহ আমাদের সৃষ্টিকর্তা। আমরা একমাত্র আল্লাহর ইবাদত করি।')"><span>🌙</span>ইসলামিক শিক্ষা</button>
+<button class="tile t5" onclick="openLesson('ছড়া ও গল্প','আয় আয় চাঁদ মামা টিপ দিয়ে যা।')"><span>🧸</span>ছড়া ও গল্প</button>
+<button class="tile t6" onclick="openLesson('গণিত শেখা','এক, দুই, তিন, চার, পাঁচ।')"><span>🔢</span>গণিত শেখা</button>
+</section>
+<section id="lesson" class="panel" hidden><button class="back" onclick="goHome()">⬅ ফিরে যাও</button><h2 id="lessonTitle"></h2><div id="lessonItems"></div><p class="small">শব্দ বা অক্ষর শুনতে পাশের 🔊 বোতামে চাপ দাও।</p></section>
+<p class="small">সোনামণিরা, প্রতিদিন একটু একটু করে শিখি! ⭐</p></main>
+<script>
+const welcomeText='আসসালামু আলাইকুম সোনামণি! সোনামণির পাঠশালায় তোমাকে অনেক অনেক স্বাগতম। বলো তো সোনামণি, আজকে তুমি কী শিখতে চাও?';
+function say(t){if(!('speechSynthesis'in window)){alert('এই ব্রাউজারে ভয়েস সুবিধা পাওয়া যাচ্ছে না।');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';u.rate=.82;u.pitch=1.05;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.toLowerCase().startsWith('bn'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function openLesson(title,content){document.getElementById('home').hidden=true;document.getElementById('lesson').hidden=false;document.getElementById('lessonTitle').textContent=title;let a=content.split(' ');document.getElementById('lessonItems').innerHTML='';a.forEach(x=>{if(!x)return;let d=document.createElement('div');d.className='lesson';let s=document.createElement('span');s.textContent=x;let b=document.createElement('button');b.className='speak';b.textContent='🔊';b.onclick=()=>say(x);d.append(s,b);document.getElementById('lessonItems').append(d)})}
+function goHome(){document.getElementById('lesson').hidden=true;document.getElementById('home').hidden=false}
+window.addEventListener('load',()=>{if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});setTimeout(()=>say(welcomeText),700)});
+</script></body></html>
